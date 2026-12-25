@@ -10,12 +10,22 @@ import com.kotlinconf.workshop.blog.ArticleInfo
 
 // This function is invoked when you select the "BLOCKING" option in the UI.
 fun loadArticles(serviceBlocking: BlogServiceBlocking): List<Article> {
-    TODO()
+    return serviceBlocking.getArticleInfoList().map { articleInfo ->
+        Article(
+            info = articleInfo,
+            comments = serviceBlocking.getComments(articleInfo = articleInfo)
+        )
+    }
 }
 
 // This function is invoked when you select the "SUSPENDING" option in the UI.
 suspend fun loadArticles(service: BlogService): List<Article> {
-    TODO()
+    return service.getArticleInfoList().map { articleInfo ->
+        Article(
+            info = articleInfo,
+            comments = service.getComments(articleInfo = articleInfo)
+        )
+    }
 }
 
 fun main0() {
