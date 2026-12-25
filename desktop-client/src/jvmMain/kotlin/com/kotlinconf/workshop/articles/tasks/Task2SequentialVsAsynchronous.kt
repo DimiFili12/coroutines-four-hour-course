@@ -8,5 +8,12 @@ import kotlinx.coroutines.coroutineScope
 
 // Task: Implement concurrent loading of articles
 suspend fun loadArticlesConcurrently(service: BlogService): List<Article> = coroutineScope {
-    TODO()
+    service.getArticleInfoList().map { articleInfo ->
+        async {
+            Article(
+                info = articleInfo,
+                comments = service.getComments(articleInfo)
+            )
+        }
+    }.awaitAll()
 }
